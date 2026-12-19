@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fact Store — 0 ms Spotlight Lookup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var raw = localStorage.getItem('fact_store_appearance_v1');
+          var cfg = raw ? JSON.parse(raw) : null;
+          var savedTheme = (cfg && cfg.theme) || localStorage.getItem('fact_store_theme_v1') || 'dark';
+          if (savedTheme === 'dark') {
+            root.classList.add('dark');
+          } else {
+            root.classList.remove('dark');
+          }
+          root.setAttribute('data-gray-tone', (cfg && cfg.grayTone) || 'slate');
+          root.setAttribute('data-accent', (cfg && cfg.accent) || 'indigo');
+          root.setAttribute('data-font-size', (cfg && cfg.fontSize) || 'md');
+          root.setAttribute('data-density', (cfg && cfg.density) || 'comfortable');
+          root.setAttribute('data-font-family', (cfg && cfg.fontFamily) || 'sans');
+        } catch (e) {
+          root.classList.add('dark');
+          root.setAttribute('data-gray-tone', 'slate');
+          root.setAttribute('data-accent', 'indigo');
+          root.setAttribute('data-font-size', 'md');
+          root.setAttribute('data-density', 'comfortable');
+          root.setAttribute('data-font-family', 'sans');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-indigo-500/30 transition-colors">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
