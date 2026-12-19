@@ -4,6 +4,15 @@
 
 create extension if not exists pg_trgm;
 
+-- Immutable wrapper for array_to_string so it can be used in generated columns
+create or replace function public.immutable_array_to_string(arr text[], sep text)
+returns text
+language sql
+immutable
+as $$
+  select coalesce(array_to_string(arr, sep), '');
+$$;
+
 create table if not exists public.facts (
   id uuid primary key default gen_random_uuid(),
   entity text not null,
@@ -23,7 +32,7 @@ create table if not exists public.facts (
     coalesce(attribute, '') || ' ' ||
     coalesce(value_text, '') || ' ' ||
     coalesce(category, '') || ' ' ||
-    coalesce(array_to_string(aliases, ' '), '') || ' ' ||
+    public.immutable_array_to_string(aliases, ' ') || ' ' ||
     coalesce(context_note, '') || ' ' ||
     coalesce(source_ref, '')
   ) stored,
